@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início Rápido</title>
+    <!-- Carrega o Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define a fonte Inter como padrão e o tema de fundo (Gestão de Transporte) */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Fundo com tema de asfalto/estrada */
+            background-color: #3f454f; /* Cinza escuro */
+            /* Padrão sutil que lembra asfalto/linhas */
+            background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 10px);
+            background-size: 15px 15px;
+        }
+        /* Estilos para o link (botão grande) */
+        .link-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            text-decoration: none;
+            color: #1f2937; /* Texto escuro dentro do cartão branco */
+        }
+        .link-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
+            background-color: #f0f4f9; /* Cor de fundo leve ao passar o mouse */
+        }
+        /* Cor de fundo padrão para os cartões */
+        .link-card-bg {
+            background-color: #ffffff;
+        }
+        /* Estilo específico para a seção de contatos */
+        .whatsapp-card {
+            background-color: #e6ffed; /* Fundo verde claro para WhatsApp */
+            border-left: 4px solid #128C7E;
+        }
+        .whatsapp-card:hover {
+            background-color: #d1f7e3;
+        }
+        /* Estilo para a imagem de miniatura dentro do cartão */
+        .card-thumbnail {
+            width: 80px; /* Tamanho fixo para a miniatura */
+            height: 80px;
+            object-fit: contain; /* Garante que a imagem caiba sem cortar */
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#4285F4',
+                        'google-gray': '#bdc1c6',
+                    }
+                }
+            }
+        }
+
+        // Dados consolidados dos links com miniaturas e contatos WhatsApp
+        const appLinks = [
+            // Sistemas ITS & TDMax
+            { name: "ITS Reports", url: "https://its00522.itstransdata.com/ITSReports/UserSecurity/Login?ReturnUrl=%2fITSReports%2fAspxAutoDetectCookieSupport%3d1", img: "https://i.postimg.cc/Y23ejM02/Captura-de-tela-2025-12-02-153440.png", category: "its" },
+            { name: "ITS Gerencial", url: "https://its00522.itstransdata.com/ITSGerencial/AspxAutoDetectCookieSupport=1", img: "https://i.postimg.cc/nvKYjp5C/ITS-GERENCIAL.png", category: "its" },
+            { name: "ITS Operacional", url: "https://its00522.itstransdata.com/ITSOperacional/UserSecurity/Login?ReturnUrl=%2fITSOperacional%2fAspxAutoDetectCookieSupport%3d1", img: "https://i.postimg.cc/VNNF4tLr/ITS-OPERACIONAL.png", category: "its" },
+            { name: "TDMax WebFotos", url: "https://biometria2.itstransdata.com/webphotos/foguacu", img: "https://i.postimg.cc/MZdRDb3J/TDMAXWEBFOTOS.png", category: "its" },
+            { name: "TDMax Reports", url: "https://max00007.itstransdata.com/TDMaxReports/UserSecurity/Login?ReturnUrl=%2fTDMaxReports", img: "https://i.postimg.cc/MZdRDb3J/TDMAX-REPORTS.png", category: "its" },
+            { name: "TDMax Gerencial", url: "https://max00007.itstransdata.com/TDMax/", img: "https://i.postimg.cc/VXc1p0dN/TDMAX-Gerencial.png", category: "its" },
+            
+            // Outros Sistemas e Documentação
+            { name: "Bus2", url: "https://painel.mobilivus.com/account/login", img: "https://i.postimg.cc/44SfsB2N/BUS2.png", category: "other" },
+            { name: "Atlas", url: "https://atlas.itstransdata.com/auth/login?login_challenge=UrGVarpqtTqPqZIpQjQ-FwpsdmRMrRhIToyWCKWaRzPB5LmNao0tctXK-Za0MMAAMk7XMAH_gabH9aF9-iO1YJLe4zcayHoRPi4ISmMBmmrE3WkyJtQ7z7bUwPgT57uW1c/", img: "https://i.postimg.cc/593vfqbK/Atlas.png", category: "other" },
+            { name: "Help Transdata", url: "http://help.itstransdata.com/bin/view/Autenticacao/LoginTopic", img: "https://i.postimg.cc/yJWGMQZj/Captura-de-tela-2025-12-02-153942.png", category: "other" },
+            { name: "Transporte Coletivo - Notebook LM", url: "https://notebooklm.google.com/notebook/0Bq86R5fC9I31L-8B5e-9a11-e3a1f0edfe3a", img: "https://i.postimg.cc/90MGGWHG/Captura-de-tela-2025-12-02-155415.png", category: "other" },
+            { name: "Manual ITS - Transdata - Notebook LM", url: "https://notebooklm.google.com/notebook/57tOHt615-d724-4a85-aB01-9f7620164c28", img: "https://i.postimg.cc/593VbbkY/Manual-ITS-TDMAX.png", category: "other" },
+            { name: "Tabela de Horários (Drive)", url: "https://drive.google.com/drive/u/1/folders/2hvzCBObtnbTjm9dZUA1-vGkAiM-VU1q", img: "https://i.postimg.cc/SQXrB7K1/s/Foxtrans.png", category: "other" },
+            { name: "Horário - Transporte Coletivo (Site)", url: "https://www.itstrans.pr.gov.br/tabelas-de-transporte-coletivo-12-12-14/", img: "https://i.postimg.cc/6PStkSjR/Tabela-de-Horarios.png", category: "other" },
+            { name: "Mapa - Todas as Linhas", url: "https://www.google.com/maps/d/u/1/edit?mid=1invw9xGB4ehNG5OChdOC1TOJjV6SUtM&ll=-25.50570473991854%2C-54.5815308492024%&z=13", img: "https://i.postimg.cc/BLBnM4rN/my-maps.png", category: "other" }
+        ];
+
+        const contacts = [
+            { name: "Robson", number: "554591851490" },
+            { name: "Bilhetagem Única", number: "554521059074" },
+            { name: "RH Viagem Santa Clara - Atestados e Perfilados", number: "5545999700104" },
+            { name: "Ismael - Visac", number: "5545999700096" }
+        ];
+
+        function formatPhoneNumber(number) {
+            const digits = number.replace(/\D/g, '');
+            if (digits.length === 13 && digits.startsWith('55')) {
+                // Ex: 554591851490 -> (45) 91851-490
+                return `(${digits.substring(2, 4)}) ${digits.substring(4, 9)}-${digits.substring(9)}`;
+            } else if (digits.length === 12 && digits.startsWith('55')) {
+                // Ex: 554521059074 -> (45) 2105-9074
+                return `(${digits.substring(2, 4)}) ${digits.substring(4, 8)}-${digits.substring(8)}`;
+            }
+            return number;
+        }
+        
+        function getDomain(url) {
+            try {
+                const hostname = new URL(url).hostname;
+                return hostname.replace('www.', '');
+            } catch (e) {
+                return 'Link Externo';
+            }
+        }
+
+        function createLinkCard(link) {
+            const domain = getDomain(link.url);
+            
+            // Ícone de fallback (se a miniatura falhar)
+            const fallbackIcon = `<span class="text-4xl mb-2 text-gray-400" role="img" aria-label="Link">🔗</span>`;
+
+            return `
+                <a href="${link.url}" target="_blank" class="link-card link-card-bg p-5 rounded-xl flex flex-col justify-center items-center text-center">
+                    <img 
+                        src="${link.img}" 
+                        alt="Thumbnail de ${link.name}" 
+                        class="card-thumbnail mb-3"
+                        onerror="this.outerHTML='${fallbackIcon}'"
+                    />
+                    <h3 class="text-lg font-bold text-gray-900">${link.name}</h3>
+                    <p class="text-sm text-gray-500 truncate w-full">${domain}</p>
+                </a>
+            `;
+        }
+
+        function renderCards() {
+            const itsContainer = document.querySelector('#its-links-container');
+            const otherContainer = document.querySelector('#other-links-container');
+            const whatsappContainer = document.querySelector('#whatsapp-contacts-container');
+
+            if (itsContainer) {
+                const itsLinks = appLinks.filter(l => l.category === 'its');
+                itsContainer.innerHTML = itsLinks.map(createLinkCard).join('');
+            }
+
+            if (otherContainer) {
+                const otherLinks = appLinks.filter(l => l.category === 'other');
+                otherContainer.innerHTML = otherLinks.map(createLinkCard).join('');
+            }
+
+            if (whatsappContainer) {
+                whatsappContainer.innerHTML = contacts.map(contact => {
+                    const waLink = `https://wa.me/${contact.number}`;
+                    const displayNum = formatPhoneNumber(contact.number);
+                    return `
+                        <a href="${waLink}" target="_blank" class="link-card whatsapp-card p-5 rounded-xl flex flex-col items-center text-center">
+                            <!-- Ícone do WhatsApp em SVG -->
+                            <svg class="w-10 h-10 mb-2 text-green-700" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12.04 2C6.58 2 2.16 6.51 2.16 12.04c0 1.54.43 3.01 1.22 4.3l-.84 3.08 3.19-.83c1.23.67 2.61 1.05 4.11 1.05h.01c5.46 0 9.88-4.51 9.88-10.04S17.5 2 12.04 2zm4.84 12.3c-.15.4-.49.51-.89.51-.23 0-.4-.06-.57-.18l-1.68-.82c-.39-.19-.77-.28-1.2-.28-.06 0-.13.01-.19.01-1.09 0-2.48.96-3.72 2.76-.23.33-.51.68-.78.98-.19.2-.44.22-.67.14l-1.2-.59c-.2-.1-.47-.21-.71-.48l-.01-.01c-.13-.15-.24-.3-.34-.47l-.01-.02c-.25-.38-.49-.78-.7-1.19-.18-.36-.26-.74-.26-1.15 0-.54.1-.96.3-1.3.16-.27.35-.55.57-.79.1-.11.2-.22.3-.31.25-.21.49-.33.74-.46.02 0 .04-.01.06-.01.12-.05.24-.07.36-.07.03 0 .06 0 .09.01.17.02.32.09.47.2.14.1.28.23.4.38.16.2.33.43.5.65.04.06.09.11.13.17.06.09.13.18.18.28.18.33.43.71.74 1.05.04.03.07.05.11.08.31.23.65.36 1.05.36.25 0 .49-.07.7-.22.1-.07.2-.14.28-.24.18-.21.43-.5.73-.85.16-.18.33-.37.5-.56.2-.23.41-.47.64-.67.14-.14.28-.27.43-.39.29-.26.62-.48 1.01-.63.2-.08.4-.12.63-.12.18 0 .34.02.49.07.15.06.29.13.43.23.16.1.32.22.46.36.09.09.19.19.28.3.2.22.37.47.53.74.07.12.15.25.2.38.07.17.1.34.1.51 0 .28-.07.54-.22.84z"/>
+                            </svg>
+                            <h3 class="text-lg font-bold text-gray-800">${contact.name}</h3>
+                            <p class="text-sm text-green-600 font-medium">${displayNum}</p>
+                        </a>
+                    `;
+                }).join('');
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', renderCards);
+    </script>
+</head>
+<body class="p-4 md:p-8 min-h-screen">
+
+    <div class="max-w-7xl mx-auto">
+        
+        <!-- Cabeçalho (Estilo Barra de Pesquisa Google) -->
+        <header class="mb-10 text-center">
+            <h1 class="text-4xl font-extrabold text-gray-100 mb-2">Início Rápido</h1>
+            <p class="text-lg text-gray-400">Acesso direto aos seus sistemas e documentos.</p>
+        </header>
+
+        <!-- Seção de Links ITS & TDMax -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold text-gray-300 mb-4 border-b border-gray-600 pb-2">Sistemas ITS & TDMax</h2>
+            <div id="its-links-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- Cartões ITS & TDMax serão injetados aqui pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Seção de Outros Sistemas e Documentação -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold text-gray-300 mb-4 border-b border-gray-600 pb-2">Outros Sistemas & Documentação</h2>
+            <div id="other-links-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- Outros Cartões serão injetados aqui pelo JavaScript -->
+            </div>
+        </section>
+        
+        <!-- Seção de Contatos WhatsApp -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-semibold text-gray-300 mb-4 border-b border-gray-600 pb-2 flex items-center">
+                <span class="text-2xl mr-2" role="img" aria-label="Telefone">📞</span>
+                Contatos Rápidos (WhatsApp)
+            </h2>
+            <div id="whatsapp-contacts-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- Cartões de Contato WhatsApp serão injetados aqui pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Rodapé simples -->
+        <footer class="mt-10 pt-4 border-t border-gray-700 text-center text-sm text-gray-500">
+            Página de Acesso Rápido | Criada por Gemini.
+        </footer>
+
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
